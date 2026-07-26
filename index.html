@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Interactive Web System for Data Crime Analysis and Prediction</title>
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="logged-out">
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i data-lucide="shield-alert"></i>
+                <span>CrimeGuard AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="navigateTo('home')" class="active">Home</a>
+                <a href="#" onclick="navigateTo('public-map')">Public Map</a>
+                <a href="#" onclick="showLogin()" id="login-btn">Admin Login</a>
+                <div id="admin-links" style="display: none;">
+                    <a href="#" onclick="navigateTo('dashboard')">Dashboard</a>
+                    <a href="#" onclick="navigateTo('predict')">Predict Tool</a>
+                    <a href="#" onclick="logout()" class="logout-link">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Public Safety Banner -->
+    <div class="safety-banner" id="public-alert">
+        <div class="banner-content">
+            <i data-lucide="info"></i>
+            <span>Public Safety Alert: High activity predicted in Hyderabad Central sectors tonight.</span>
+        </div>
+    </div>
+
+    <main id="content-area">
+        <!-- Home Section -->
+        <section id="home" class="view-section">
+            <div class="hero">
+                <div class="hero-text">
+                    <h1>An Interactive Web System for Data Crime Analysis and Prediction</h1>
+                    <p>Leveraging advanced Machine Learning to ensure community safety and predictive policing.</p>
+                    <div class="hero-btns">
+                        <button class="btn-primary" onclick="navigateTo('public-map')">Open Crime Map</button>
+                        <button class="btn-secondary" onclick="showLogin()">Admin Access</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="illustration.png" alt="Crime Analytics Illustration" onerror="this.src='https://img.freepik.com/free-vector/security-analyst-working-with-data-shield-security-system-protection-data-privacy-safe-confidential-information-cyber-security-concept_335657-2415.jpg'">
+                </div>
+            </div>
+
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <i data-lucide="activity"></i>
+                    <h3>85%</h3>
+                    <p>Prediction Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="map-pin"></i>
+                    <h3>120+</h3>
+                    <p>Monitored Zones</p>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="alert-triangle"></i>
+                    <h3>24/7</h3>
+                    <p>Real-time Alerts</p>
+                </div>
+            </div>
+
+            <!-- Public Safety Alerts Section -->
+            <div class="alerts-grid">
+                <div class="section-title-wrapper">
+                    <h2>Live Public Safety Alerts</h2>
+                    <p>Real-time updates and AI-driven safety advisories for Hyderabad.</p>
+                </div>
+                <div class="alert-cards">
+                    <div class="alert-card danger">
+                        <div class="alert-header">
+                            <i data-lucide="shield-alert"></i>
+                            <span class="badge danger">Critical</span>
+                        </div>
+                        <h4>High Theft Risk: Charminar</h4>
+                        <p>AI models predict 40% increase in snatching cases near Old City markets between 6 PM - 10 PM.</p>
+                        <span class="timestamp">Update: 10 mins ago</span>
+                    </div>
+                    <div class="alert-card warning">
+                        <div class="alert-header">
+                            <i data-lucide="map"></i>
+                            <span class="badge warning">Moderate</span>
+                        </div>
+                        <h4>Crowd Density: HITEC City</h4>
+                        <p>Unusual crowd gathering detected near Cyber Towers. Commuters advised to take alternative routes.</p>
+                        <span class="timestamp">Update: 25 mins ago</span>
+                    </div>
+                    <div class="alert-card safe">
+                        <div class="alert-header">
+                            <i data-lucide="check-circle"></i>
+                            <span class="badge safe">Optimized</span>
+                        </div>
+                        <h4>Increased Patrolling: Gachibowli</h4>
+                        <p>Local police frequency increased in residential sectors. Zone remains highly secure.</p>
+                        <span class="timestamp">Update: 1 hour ago</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Public Map Section -->
+        <section id="public-map" class="view-section" style="display: none;">
+            <div class="section-header">
+                <h2>Public Safety Heatmap</h2>
+                <p>View current danger zones and safe areas in Hyderabad and across the world.</p>
+            </div>
+            <div id="map-container" class="large-map"></div>
+            <div class="map-legend">
+                <div class="legend-item"><span class="dot danger"></span> Danger Zone</div>
+                <div class="legend-item"><span class="dot warning"></span> Warning Area</div>
+                <div class="legend-item"><span class="dot safe"></span> Safe Zone</div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section (Private) -->
+        <section id="dashboard" class="view-section" style="display: none;">
+            <div class="section-header">
+                <h2>Admin Dashboard</h2>
+                <p>Detailed crime analytics and historical data visualization.</p>
+            </div>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3>Crime Type Distribution</h3>
+                    <canvas id="crimeTypeChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Monthly Trend</h3>
+                    <canvas id="crimeTrendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predict Section (Private) -->
+        <section id="predict" class="view-section" style="display: none;">
+            <div class="section-header">
+                <h2>AI Crime Prediction</h2>
+                <p>Input parameters to forecast potential crime activity.</p>
+            </div>
+            <div class="predict-container">
+                <div class="predict-form card">
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="p-location" placeholder="e.g. HITEC City, Hyderabad">
+                    </div>
+                    <div class="form-group">
+                        <label>Time of Day</label>
+                        <select id="p-time">
+                            <option>Morning (06:00 - 12:00)</option>
+                            <option>Afternoon (12:00 - 18:00)</option>
+                            <option>Evening (18:00 - 00:00)</option>
+                            <option>Late Night (00:00 - 06:00)</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary full-width" onclick="runPrediction()">Run Prediction</button>
+                </div>
+                <div id="prediction-result" class="card" style="display: none;">
+                    <!-- Results populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <div class="modal-btns">
+                <button class="btn-secondary" onclick="hideLogin()">Cancel</button>
+                <button class="btn-primary" onclick="login()">Login</button>
+            </div>
+            <p id="login-error" class="error-msg" style="display: none;">Invalid credentials. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
